@@ -114,7 +114,7 @@ function Soins() {
 
         <h3>Catalogue ({soins.length})</h3>
         {soins.length === 0 ? (
-          <p>Aucun soin pour le moment.</p>
+          <div className="vide">Aucun soin pour le moment. Ajoutez le premier ci-dessus.</div>
         ) : (
           <table>
             <thead>
@@ -148,12 +148,12 @@ function Soins() {
                     {idEnModif === s._id ? (
                       <>
                         <button onClick={() => enregistrerTarif(s._id)}>Enregistrer</button>{' '}
-                        <button onClick={() => setIdEnModif(null)}>Annuler</button>
+                        <button className="secondary" onClick={() => setIdEnModif(null)}>Annuler</button>
                       </>
                     ) : (
                       <>
-                        <button onClick={() => commencerModif(s)}>Modifier le tarif</button>{' '}
-                        <button onClick={() => supprimerSoin(s._id)}>Supprimer</button>
+                        <button className="secondary" onClick={() => commencerModif(s)}>Modifier le tarif</button>{' '}
+                        <button className="danger" onClick={() => supprimerSoin(s._id)}>Supprimer</button>
                       </>
                     )}
                   </td>

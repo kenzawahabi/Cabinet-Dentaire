@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import api from '../api/api';
 import Menu from '../components/Menu';
-import { useNavigate, Link } from 'react-router-dom';
 
 function Patients() {
   const [patients, setPatients] = useState([]);
   const [erreur, setErreur] = useState('');
+  const [recherche, setRecherche] = useState('');
 
   // Mémoire du formulaire d'ajout
   const [nom, setNom] = useState('');
@@ -14,7 +15,6 @@ function Patients() {
 
   const navigate = useNavigate();
 
-  // Charger les patients depuis l'API
   const chargerPatients = async () => {
     try {
       const { data } = await api.get('/patients');
@@ -33,7 +33,6 @@ function Patients() {
     chargerPatients();
   }, []);
 
-  // Ajouter un patient
   const ajouterPatient = async (e) => {
     e.preventDefault();
     setErreur('');
@@ -48,7 +47,6 @@ function Patients() {
     }
   };
 
-  // Supprimer un patient
   const supprimerPatient = async (id) => {
     if (!window.confirm('Supprimer ce patient ?')) return;
     try {
@@ -59,16 +57,30 @@ function Patients() {
     }
   };
 
+  // Liste filtrée selon la recherche (nom, prénom ou téléphone)
+  const texte = recherche.toLowerCase().trim();
+  const patientsFiltres = patients.filter(
+    (p) =>
+      p.nom.toLowerCase().includes(texte) ||
+      p.prenom.toLowerCase().includes(texte) ||
+      p.telephone.includes(texte)
+  );
+
   return (
     <div>
       <Menu />
       <div className="page">
         <h1>Patients</h1>
+        <p className="sous-titre-page">Gérez les dossiers de vos patients.</p>
 
-        {erreur && <p style={{ color: 'red' }}>{erreur}</p>}
+        {erreur && <p style={{ color: 'var(--rouge)' }}>{erreur}</p>}
 
         <h3>Ajouter un patient</h3>
-        <form onSubmit={ajouterPatient} style={{ display: 'flex', gap: 8, marginBottom: 24 }}>
+        <form
+          onSubmit={ajouterPatient}
+          className="carte"
+          style={{ display: 'flex', gap: 8, alignItems: 'center' }}
+        >
           <input
             placeholder="Nom"
             value={nom}
@@ -90,9 +102,23 @@ function Patients() {
           <button type="submit">Ajouter</button>
         </form>
 
-        <h3>Liste ({patients.length})</h3>
+        <div className="entete-liste">
+          <h3>
+            Liste ({patientsFiltres.length}
+            {texte && ` sur ${patients.length}`})
+          </h3>
+          <input
+            className="recherche"
+            placeholder="🔍 Rechercher (nom, prénom, téléphone)"
+            value={recherche}
+            onChange={(e) => setRecherche(e.target.value)}
+          />
+        </div>
+
         {patients.length === 0 ? (
-          <p>Aucun patient pour le moment.</p>
+          <div className="vide">Aucun patient pour le moment. Ajoutez le premier ci-dessus.</div>
+        ) : patientsFiltres.length === 0 ? (
+          <div className="vide">Aucun résultat pour « {recherche} ».</div>
         ) : (
           <table>
             <thead>
@@ -104,14 +130,16 @@ function Patients() {
               </tr>
             </thead>
             <tbody>
-              {patients.map((p) => (
+              {patientsFiltres.map((p) => (
                 <tr key={p._id}>
                   <td>{p.nom}</td>
                   <td>{p.prenom}</td>
                   <td>{p.telephone}</td>
-                                   <td>
+                  <td>
                     <Link to={`/patients/${p._id}`}>Voir la fiche</Link>{' '}
-                    <button onClick={() => supprimerPatient(p._id)}>Supprimer</button>
+                    <button className="danger" onClick={() => supprimerPatient(p._id)}>
+                      Supprimer
+                    </button>
                   </td>
                 </tr>
               ))}

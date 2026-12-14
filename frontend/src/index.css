@@ -1,82 +1,290 @@
-/* ---------- Base ---------- */
+/* ========== Thème (couleurs réutilisables) ========== */
+:root {
+  --bleu: #2563eb;
+  --bleu-fonce: #1d4ed8;
+  --bleu-clair: #eff6ff;
+  --marine: #0f2a47;
+  --fond: #f1f5f9;
+  --texte: #1e293b;
+  --gris: #64748b;
+  --bordure: #e2e8f0;
+  --rouge: #dc2626;
+  --vert: #16a34a;
+  --orange: #d97706;
+}
+
+/* ========== Base ========== */
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #f4f7fb;
-  color: #1f2937;
+  background: var(--fond);
+  color: var(--texte);
   font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 15px;
 }
 
-h1 { margin-bottom: 8px; }
-h2, h3 { margin-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 32px 0 12px; }
+h3 { font-size: 16px; margin: 24px 0 10px; color: var(--gris); }
+a { color: var(--bleu); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-a { color: #1e6fd9; }
-
-/* ---------- Conteneur de page ---------- */
-.page {
-  max-width: 950px;
-  margin: 30px auto;
-  padding: 0 16px;
+/* ========== Menu latéral ========== */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 230px;
+  background: var(--marine);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  z-index: 10;
 }
 
-/* ---------- Formulaires ---------- */
-input, select, textarea {
-  padding: 8px 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 28px;
+  padding: 0 8px 24px;
+}
+
+.logo span {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+
+.sidebar nav a {
+  color: #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+}
+
+.sidebar nav a.active {
+  background: var(--bleu);
+  color: white;
+  font-weight: 600;
+}
+
+.sidebar-bas {
+  margin-top: auto;
+  padding: 12px 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.utilisateur {
+  color: white;
   font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ========== Conteneur de page ========== */
+.page {
+  margin: 0 0 0 230px;
+  padding: 32px 40px;
+  max-width: 1100px;
+}
+
+/* ========== Cartes ========== */
+.carte {
   background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--bordure);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+/* ========== Formulaires ========== */
+input, select, textarea {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  color: var(--texte);
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: #1e6fd9;
-  box-shadow: 0 0 0 2px rgba(30, 111, 217, 0.2);
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-form {
-  flex-wrap: wrap;
-}
+form { flex-wrap: wrap; }
 
-/* ---------- Boutons ---------- */
+/* ========== Boutons ========== */
 button {
-  padding: 8px 14px;
+  padding: 9px 16px;
   border: none;
-  border-radius: 6px;
-  background: #1e6fd9;
+  border-radius: 8px;
+  background: var(--bleu);
   color: white;
   font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
-button:hover { background: #1856ab; }
+button:hover { background: var(--bleu-fonce); }
 
-/* ---------- Tableaux ---------- */
+button.secondary {
+  background: white;
+  color: var(--texte);
+  border: 1px solid #cbd5e1;
+}
+button.secondary:hover { background: var(--fond); }
+
+button.danger { background: white; color: var(--rouge); border: 1px solid #fecaca; }
+button.danger:hover { background: #fef2f2; }
+
+/* ========== Tableaux ========== */
 table {
   width: 100%;
   border-collapse: collapse;
   background: white;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--bordure);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 th {
-  background: #e8f0fb;
+  background: #f8fafc;
+  color: var(--gris);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-align: left;
 }
 
 th, td {
-  padding: 10px 12px;
+  padding: 12px 16px;
   border: none;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--bordure);
 }
 
 tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f8fafc; }
 
-/* ---------- Encadré du solde ---------- */
-.carte {
-  background: white;
+/* ========== Badges de statut (étape 2) ========== */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.prevu { background: #dbeafe; color: #1d4ed8; }
+.badge.termine { background: #dcfce7; color: #15803d; }
+.badge.annule { background: #fee2e2; color: #b91c1c; }
+
+/* ========== Page de connexion ========== */
+.login-fond {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--marine), var(--bleu));
   padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.login-carte {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.login-carte .logo-grand { font-size: 48px; }
+.login-carte h1 { margin: 8px 0 4px; }
+.login-carte .sous-titre { color: var(--gris); margin: 0 0 24px; }
+.login-carte form { text-align: left; }
+.login-carte label { font-weight: 600; font-size: 14px; }
+.login-carte input { width: 100%; margin-top: 6px; }
+.login-carte button { width: 100%; padding: 11px; margin-top: 4px; }
+
+/* ========== Petits écrans (téléphone) ========== */
+@media (max-width: 800px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .logo { padding: 0; font-size: 22px; }
+  .logo span br { display: none; }
+  .sidebar nav { flex-direction: row; }
+  .sidebar-bas { margin: 0 0 0 auto; border: none; padding: 0; display: flex; gap: 8px; align-items: center; }
+  .utilisateur { display: none; }
+  .page { margin: 0; padding: 20px 16px; }
+}
+/* ========== Cartes de chiffres (fiche patient) ========== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 20px 0 8px;
+}
+
+.stat-label {
+  color: var(--gris);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.stat-valeur {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.stat-valeur.rouge { color: var(--rouge); }
+.stat-valeur.vert { color: var(--vert); }
+/* ========== Recherche et état vide ========== */
+.entete-liste {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+
+.entete-liste h3 { margin: 0; }
+
+.recherche {
+  width: 280px;
+  max-width: 100%;
+}
+
+.vide {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--gris);
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.sous-titre-page {
+  color: var(--gris);
+  margin: 0 0 8px;
 }

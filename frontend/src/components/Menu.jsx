@@ -1,5 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
-
+import { NavLink, useNavigate } from 'react-router-dom';
 
 function Menu() {
   const navigate = useNavigate();
@@ -11,25 +10,29 @@ function Menu() {
   };
 
   return (
-    <nav
-      style={{
-        display: 'flex',
-        gap: 16,
-        alignItems: 'center',
-        padding: '12px 24px',
-        background: '#1e6fd9',
-        fontFamily: 'sans-serif',
-      }}
-    >
-      <strong style={{ color: 'white' }}>🦷 Cabinet dentaire</strong>
-      <Link to="/patients" style={{ color: 'white' }}>Patients</Link>
-      <Link to="/rendezvous" style={{ color: 'white' }}>Rendez-vous</Link>
-      <Link to="/soins" style={{ color: 'white' }}>Soins</Link>
-      <span style={{ marginLeft: 'auto', color: 'white' }}>
-        {localStorage.getItem('nom')}
-      </span>
-      <button onClick={deconnexion}>Se déconnecter</button>
-    </nav>
+    <aside className="sidebar">
+      <div className="logo">
+        🦷
+        <span>
+          Cabinet
+          <br />
+          dentaire
+        </span>
+      </div>
+
+      <nav>
+        <NavLink to="/patients">👥 Patients</NavLink>
+        <NavLink to="/rendezvous">📅 Rendez-vous</NavLink>
+        <NavLink to="/soins">🩺 Soins et tarifs</NavLink>
+      </nav>
+
+      <div className="sidebar-bas">
+        <div className="utilisateur">👤 {localStorage.getItem('nom')}</div>
+        <button className="secondary" onClick={deconnexion}>
+          Se déconnecter
+        </button>
+      </div>
+    </aside>
   );
 }
 

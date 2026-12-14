@@ -115,7 +115,7 @@ function RendezVous() {
 
         <h3>Liste ({rdvs.length})</h3>
         {rdvs.length === 0 ? (
-          <p>Aucun rendez-vous pour le moment.</p>
+          <div className="vide">Aucun rendez-vous pour le moment. Ajoutez le premier ci-dessus.</div>
         ) : (
           <table>
             <thead>
@@ -135,7 +135,10 @@ function RendezVous() {
                     {r.patient ? `${r.patient.nom} ${r.patient.prenom}` : 'Patient supprimé'}
                   </td>
                   <td>{r.motif}</td>
-                  <td>
+                                    <td>
+                    <span className={`badge ${r.statut}`}>
+                      {r.statut === 'prevu' ? 'Prévu' : r.statut === 'termine' ? 'Terminé' : 'Annulé'}
+                    </span>{' '}
                     <select
                       value={r.statut}
                       onChange={(e) => changerStatut(r._id, e.target.value)}
@@ -146,7 +149,7 @@ function RendezVous() {
                     </select>
                   </td>
                   <td>
-                    <button onClick={() => supprimerRdv(r._id)}>Supprimer</button>
+                    <button className="danger" onClick={() => supprimerRdv(r._id)}>Supprimer</button>
                   </td>
                 </tr>
               ))}

@@ -179,7 +179,7 @@ function FichePatient() {
             />
             <div>
               <button type="submit">Enregistrer</button>{' '}
-              <button type="button" onClick={() => setEnModif(false)}>Annuler</button>
+              <button type="button" className="secondary" onClick={() => setEnModif(false)}>Annuler</button>
             </div>
           </form>
         ) : (
@@ -193,22 +193,28 @@ function FichePatient() {
               {patient.adresse && <> | Adresse : {patient.adresse}</>}
             </p>
             {patient.antecedents && <p>Antécédents : {patient.antecedents}</p>}
-            <button onClick={commencerModifPatient}>Modifier le patient</button>
+            <button className="secondary" onClick={commencerModifPatient}>Modifier le patient</button>
           </>
         )}
 
         {erreur && <p style={{ color: 'red' }}>{erreur}</p>}
 
-        {/* SOLDE */}
+                {/* SOLDE */}
         {solde && (
-                   <div
-            className="carte"
-            style={{ display: 'flex', gap: 24, marginBottom: 24 }}
-          >
-            <div>Total des soins : <strong>{solde.totalSoins} DT</strong></div>
-            <div>Total payé : <strong>{solde.totalPaye} DT</strong></div>
-            <div style={{ color: solde.resteAPayer > 0 ? 'red' : 'green' }}>
-              Reste à payer : <strong>{solde.resteAPayer} DT</strong>
+          <div className="stats">
+            <div className="carte">
+              <div className="stat-label">Total des soins</div>
+              <div className="stat-valeur">{solde.totalSoins} DT</div>
+            </div>
+            <div className="carte">
+              <div className="stat-label">Total payé</div>
+              <div className="stat-valeur">{solde.totalPaye} DT</div>
+            </div>
+            <div className="carte">
+              <div className="stat-label">Reste à payer</div>
+              <div className={`stat-valeur ${solde.resteAPayer > 0 ? 'rouge' : 'vert'}`}>
+                {solde.resteAPayer} DT
+              </div>
             </div>
           </div>
         )}
@@ -233,7 +239,7 @@ function FichePatient() {
         </form>
 
         {soinsRealises.length === 0 ? (
-          <p>Aucun soin enregistré.</p>
+          <div className="vide">Aucun soin enregistré. Ajoutez le premier ci-dessus.</div>
         ) : (
           <table>
             <thead>
@@ -253,7 +259,7 @@ function FichePatient() {
                   <td>{sr.dent}</td>
                   <td>{sr.prix}</td>
                   <td>
-                    <button onClick={() => supprimerSoin(sr._id)}>Supprimer</button>
+                    <button className="danger" onClick={() => supprimerSoin(sr._id)}>Supprimer</button>
                   </td>
                 </tr>
               ))}
@@ -283,7 +289,7 @@ function FichePatient() {
         </form>
 
         {paiements.length === 0 ? (
-          <p>Aucun paiement enregistré.</p>
+          <div className="vide">Aucun paiement enregistré. Ajoutez le premier ci-dessus.</div>
         ) : (
           <table border="1" cellPadding="8" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -301,7 +307,7 @@ function FichePatient() {
                   <td>{pa.montant}</td>
                   <td>{pa.mode}</td>
                   <td>
-                    <button onClick={() => supprimerPaiement(pa._id)}>Supprimer</button>
+                    <button className="danger" onClick={() => supprimerPaiement(pa._id)}>Supprimer</button>
                   </td>
                 </tr>
               ))}
